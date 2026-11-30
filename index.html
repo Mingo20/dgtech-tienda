@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#011248">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="DGTech OS. Aplicaciones de DGTech, instalables en tu dispositivo.">
+<title>DGTech OS</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/logo-64.png?v=901238">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css?v=901238">
+<script src="https://js.puter.com/v2/"></script>
+<meta name="color-scheme" content="light dark">
+<meta name="dg-patch" content="3.8.0">
+<meta name="apple-mobile-web-app-title" content="Tienda"><meta name="application-name" content="DGTech Tienda"><meta name="dg-app" content="tienda"><style id="dg-app-css">
+#dgInstalar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:9500;display:none;align-items:center;gap:9px;border:0;border-radius:999px;padding:13px 20px;background:#011248;color:#fff;font:800 14.5px/1 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;letter-spacing:.01em;box-shadow:0 14px 32px rgba(1,18,72,.38),0 2px 6px rgba(1,18,72,.22);cursor:pointer}
+#dgInstalar.on{display:inline-flex}
+#dgInstalar:active{transform:translateX(-50%) scale(.96)}
+#dgInstalar svg{width:19px;height:19px;flex:none}
+#dgAyuda{position:fixed;inset:0;z-index:9600;display:none;align-items:flex-end;justify-content:center;background:rgba(8,12,20,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#dgAyuda.on{display:flex}
+#dgAyuda .caja{width:100%;max-width:440px;background:#fff;border-radius:22px 22px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));font:500 14.5px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#0f172a;animation:dgSube .26s cubic-bezier(.22,.9,.3,1)}
+@keyframes dgSube{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+#dgAyuda h4{margin:0 0 4px;font-size:17px;font-weight:800}
+#dgAyuda p{margin:0 0 12px;color:#475569;font-size:13.5px}
+#dgAyuda ol{margin:0;padding-left:20px}
+#dgAyuda li{margin-bottom:8px}
+#dgAyuda b{font-weight:800}
+#dgAyuda button{margin-top:14px;width:100%;border:0;border-radius:14px;padding:13px;background:#011248;color:#fff;font:800 15px/1 inherit;cursor:pointer}
+</style>
+<style id="os-sin-rail">
+  /* La navegacion lateral antigua ya no existe: la tienda es una app independiente */
+  .rail{display:none!important}
+  .shell{grid-template-columns:1fr!important}
+</style>
+</head>
+<body class="dg-os-store">
+
+<div class="shell" id="shell">
+
+  <!-- Barra lateral: solo escritorio -->
+  
+
+  <!-- Contenido -->
+  <main class="stage" id="stage">
+    <header class="topbar" id="topbar">
+      <a class="mobile-brand" href="#/" data-nav>
+        <span class="brand-mark" aria-hidden="true"><img src="/logo-64.png?v=901238" alt="DGTech" width="28" height="28"></span>
+        <strong>DGTech OS</strong>
+      </a>
+      <div class="topbar-actions">
+        <a class="icon-btn" id="admin-link" href="#/admin" data-nav aria-label="Panel de administración" title="Panel de administración"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg></a>
+        <a class="icon-btn" id="cuenta-btn" href="#/perfil" data-nav aria-label="Tu cuenta" title="Tu cuenta"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg></a>
+        <button class="ghost-btn" id="install-store" hidden>Instalar tienda</button>
+        <button class="icon-btn" id="search-toggle" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4.2 4.2"/></svg>
+        </button>
+      </div>
+    <button class="dg-os-more" id="dgOsMore" type="button" aria-label="Menú"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor" stroke="none"/></svg></button></header>
+
+    <div class="views" id="views" aria-live="polite"></div>
+  </main>
+
+  <!-- Barra inferior: solo móvil -->
+  <nav class="tabbar" aria-label="Navegación">
+    <a href="#/" data-nav data-tab="inicio"><span class="ti"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19"/><rect x="6" y="11.5" width="5" height="5.5" rx="1.2"/><path d="M14 12.5h4M14 15.5h4"/></svg></span><em>Tienda</em></a>
+    <a href="https://os-dgtech.pages.dev/escritorio/" data-tab="escritorio"><span class="ti"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><em>Escritorio</em></a>
+    <a href="#/suscripciones" data-nav data-tab="suscripciones"><span class="ti"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6.5 14.5h4"/></svg></span><em>Planes</em></a>
+    <a href="#/admin" data-nav data-tab="admin"><span class="ti"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><em>Admin</em></a>
+    <a href="#/estudio" data-nav data-tab="estudio"><span class="ti"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M3.9 9.6h16.2M3.9 14.4h16.2"/><ellipse cx="12" cy="12" rx="3.4" ry="8.2"/><path d="M4.6 17.4c1.9 1.6 4.4 2.4 7.4 2.4 4.6 0 7.4-1.4 9-2.6" opacity=".55"/></svg></span><em>DGTech</em></a>
+  </nav>
+</div>
+
+<div class="sheet-scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/admin-view.js?v=901238"></script>
+<script src="/app.js?v=901238"></script>
+<!-- Asistente IA de la tienda (Puter.js: cada usuario paga su propio consumo) -->
+<button class="ia-fab" id="ia-fab" type="button" aria-label="Asistente con IA">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"/></svg>
+</button>
+
+<div class="ia-wrap" id="ia-wrap" hidden>
+  <div class="ia-panel" role="dialog" aria-modal="true" aria-label="Asistente con IA">
+    <div class="ia-head">
+      <b>Asistente DGTech</b>
+      <button class="ia-x" id="ia-x" type="button" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="ia-body" id="ia-body">
+      <p class="ia-hola">Pregúntame qué aplicación te sirve, cómo instalar una, o qué incluye tu plan.</p>
+    </div>
+    <form class="ia-form" id="ia-form">
+      <input id="ia-q" type="text" placeholder="Escribe tu pregunta" autocomplete="off">
+      <button type="submit" id="ia-send" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"/></svg>
+      </button>
+    </form>
+    <p class="ia-pie">La IA usa tu cuenta de Puter. Tu consumo lo cubre tu cuenta, no la tienda.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  function sync(){
+    var h=location.hash||'';
+    document.body.dataset.route = h.indexOf('#/app/')===0 ? 'app' : 'store';
+  }
+  window.addEventListener('hashchange',sync); sync();
+})();
+</script>
+
+<div class="dg-os-menu" id="dgOsMenu"><a href="https://os-dgtech.pages.dev/escritorio/"><i>▦</i>Escritorio</a><a href="#/admin"><i>▥</i>Admin</a></div>
+<script id="dgtech-os-store">
+(function(){
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(!m){ m=document.createElement('meta'); m.name='theme-color'; document.head.appendChild(m); }
+  function tema(){
+    var oscuro=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    m.setAttribute('content', oscuro ? '#0b0f14' : '#eef1f6');
+    document.documentElement.style.colorScheme = oscuro ? 'dark' : 'light';
+  }
+  tema();
+  try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',tema); }catch(e){}
+
+  var btn=document.getElementById('dgOsMore');
+  var menu=document.getElementById('dgOsMenu');
+  if(!btn||!menu) return;
+  btn.addEventListener('click',function(e){ e.stopPropagation(); menu.classList.toggle('on'); });
+  document.addEventListener('click',function(){ menu.classList.remove('on'); });
+  menu.addEventListener('click',function(e){ e.stopPropagation(); });
+})();
+</script><button id="dgInstalar" type="button" aria-label="Descargar la aplicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg><span>Descargar app</span></button><div id="dgAyuda" role="dialog" aria-label="Como instalar"><div class="caja"><h4>Instala DGTech Tienda</h4><p>Queda como una app mas en tu telefono, con su icono y sin barra del navegador.</p><ol><li>Abre el menu <b>Compartir</b> del navegador.</li><li>Elige <b>Anadir a pantalla de inicio</b>.</li><li>Confirma con <b>Anadir</b>.</li></ol><button type="button">Entendido</button></div></div><script id="dg-app-js">(function(){
+  var APP={"sw":"/sw.js","scope":"/","arranque":"/","titulo":"DGTech Tienda"};
+  var quieto = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if ('serviceWorker' in navigator && !quieto) { navigator.serviceWorker.register(APP.sw, { scope: APP.scope }).catch(function(){}); }
+  else if ('serviceWorker' in navigator) { navigator.serviceWorker.register(APP.sw, { scope: APP.scope }).catch(function(){}); }
+  if (quieto) return;
+  var boton=document.getElementById('dgInstalar'), deferido=null;
+  if(!boton) return;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  function ver(){ boton.classList.add('on'); }
+  function ocultar(){ boton.classList.remove('on'); }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferido=e; ver(); });
+  window.addEventListener('appinstalled', function(){ try{ var l=JSON.parse(localStorage.getItem('dg.instaladas')||'[]'); if(l.indexOf('tienda')<0){ l.push(APP.nombre); localStorage.setItem('dg.instaladas', JSON.stringify(l)); } }catch(e){} });
+  window.addEventListener('appinstalled', function(){ ocultar(); });
+  if(ios) ver();
+  var ayuda=document.getElementById('dgAyuda');
+  function abrirAyuda(){ if(ayuda) ayuda.classList.add('on'); }
+  if(ayuda){ ayuda.addEventListener('click', function(e){ if(e.target===ayuda) ayuda.classList.remove('on'); });
+    var cerrar=ayuda.querySelector('button'); if(cerrar) cerrar.addEventListener('click', function(){ ayuda.classList.remove('on'); }); }
+  boton.addEventListener('click', function(){
+    if(deferido){ deferido.prompt(); deferido.userChoice.then(function(r){ if(r&&r.outcome==='accepted') ocultar(); deferido=null; }).catch(function(){ deferido=null; }); return; }
+    abrirAyuda();
+  });
+  if(/[?&]instalar=1/.test(location.search)){ setTimeout(function(){ if(deferido) boton.click(); else if(ios) abrirAyuda(); }, 900); }
+})();</script></body>
+</html>
