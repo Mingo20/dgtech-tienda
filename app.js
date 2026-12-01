@@ -180,7 +180,7 @@ window.DGInstalled = installed;
 
 function scoreHTML(app) {
   const n = nota(app);
-  if (!n) return '<span class="score nueva">Sin calificar</span>';
+  if (!n) return '<span class="score"><i>★</i><b>0</b></span>';
   return '<span class="score"><i>★</i><b>' + n.toFixed(1) + '</b></span>';
 }
 
@@ -217,7 +217,7 @@ function card(app) {
         <span class="play-dot">·</span>
         <span>${esc(app.category || 'Aplicación')}</span>
         <span class="play-dot">·</span>
-        <span class="dl-count">${num(app.installs)} descargas</span>
+        <span class="dl-count"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>${num(app.installs)}</span>
       </div>
       ${soon ? '<span class="badge soon">Pronto</span>' : (inLib ? '<span class="badge own">En tu escritorio</span>' : '')}
     </div>
@@ -239,7 +239,7 @@ function featureCard(app) {
     <p>${esc(app.tagline || '')}</p>
     <div class="f-foot">
       ${scoreHTML(app)}
-      <span class="f-dl">${num(app.installs)} descargas</span>
+      <span class="f-dl"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>${num(app.installs)}</span>
       <span class="f-cta">${soon ? 'Ver detalles' : 'Ver y descargar'}</span>
     </div>
   </a>`;
@@ -1301,7 +1301,7 @@ function wireDetail() {
 /* Instala la app en el escritorio DGTech: animación y aviso de confirmación */
 function instalarEnEscritorio(app, btn) {
   if (!app) return;
-  if (btn.classList.contains('done')) { location.href = '/' + encodeURIComponent(app.slug) + '/'; return; }
+  if (btn.classList.contains('done')) { location.href = '/escritorio/'; return; }
   if (btn.classList.contains('busy')) return;
   btn.classList.add('busy');
   const label = btn.querySelector('.bi-label');
